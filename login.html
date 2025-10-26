@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up</title>
+    <style>
+        /* Global Styles & Reset */
+    /* --- 1. Global Variables & Body (Refined) --- */
+:root {
+    /* Define a modern color palette */
+    --primary-blue: #007bff; /* Brighter, more common blue for action */
+    --primary-hover: #0056b3;
+    --background-color: #f5f7fa; /* Lighter background for better contrast */
+    --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Deeper shadow */
+    --text-dark: #2c3e50; /* Darker, more professional text */
+    --input-border: #dcdfe6;
+    --radius-large: 12px;
+}
+
+body {
+    /* Switched to a cleaner, more readable font stack */
+    font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-dark); /* Apply dark text color globally */
+}
+
+/* --- 2. Form Container (Enhanced) --- */
+.auth-container {
+    background-color: white;
+    padding: 45px 50px; /* Increased padding */
+    border-radius: var(--radius-large);
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 420px; /* Slightly wider */
+    text-align: center;
+    /* Added a subtle initial animation */
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 3. Form Headings (Enhanced) --- */
+h2 {
+    color: var(--primary-blue);
+    margin-bottom: 30px;
+    font-weight: 700; /* Bolder heading */
+    font-size: 2em; /* Larger heading */
+}
+
+/* --- 4. Input & Label (Enhanced) --- */
+.form-group {
+    margin-bottom: 25px; /* More spacing between fields */
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600; /* Bolder label for emphasis */
+    color: var(--text-dark);
+    font-size: 0.95em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px; /* Taller inputs for better touch targets */
+    border: 1px solid var(--input-border);
+    border-radius: 8px; /* Slightly rounder corners */
+    box-sizing: border-box; 
+    font-size: 1.05em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    /* Subtle glow/focus ring effect */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); 
+}
+
+/* --- 5. Main Button (Enhanced) --- */
+.btn-primary {
+    width: 100%;
+    padding: 15px; /* Taller button for prominence */
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15em; /* Slightly larger text */
+    font-weight: 700; /* Bolder text */
+    cursor: pointer;
+    margin-top: 15px; /* Increased top margin */
+    /* Add a subtle shadow lift for the button */
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px); /* Subtle lift on hover */
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+.btn-primary:active {
+    transform: translateY(0); /* Press-down effect */
+}
+
+/* --- 6. Toggle Link (Enhanced) --- */
+.toggle-link {
+    display: block;
+    margin-top: 25px;
+    color: var(--primary-blue);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: color 0.2s, text-decoration 0.2s;
+}
+
+.toggle-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* --- 7. Utility Class (Unchanged) --- */
+.hidden {
+    display: none;
+}
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <h2>Account Login</h2>
+
+            <div class="form-group">
+                <label for="loginEmail">Email / Username</label>
+                <input type="text" id="loginEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Login</button>
+            
+            <a class="toggle-link" onclick="toggleForm('signup')">Need an account? Sign Up</a>
+        </form>
+
+        <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+            <h2>Create New Account</h2>
+            
+            <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupContact">Contact Number</label>
+                <input type="tel" id="signupContact" placeholder="e.g., +639XXXXXXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Sign Up</button>
+            
+            <a class="toggle-link" onclick="toggleForm('login')">Already have an account? Login</a>
+        </form>
+
+    </div>
+
+    <script>
+// Global Constants
+        const USER_STORAGE_KEY = 'registered_users';
+        const CURRENT_USER_KEY = 'current_user'; 
+
+        // Element References
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        /**
+         * Retrieves all registered users from Local Storage.
+         * @returns {Array} An array of user objects.
+         */
+        function getRegisteredUsers() {
+            const usersJson = localStorage.getItem(USER_STORAGE_KEY);
+            // Use the OR operator to return an empty array if the key is null/undefined
+            return JSON.parse(usersJson || '[]');
+        }
+
+        /**
+         * Toggles visibility between the Login and Signup forms.
+         * @param {string} mode - 'login' or 'signup'
+         */
+        function toggleForm(mode) {
+            if (mode === 'signup') {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            } else {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+
+        // ---------------------------------------------
+        // LOGIN LOGIC (Handles Session Data Storage)
+        // ---------------------------------------------
+        function handleLogin(event) {
+            event.preventDefault(); // Stop page refresh
+            
+            if (!loginForm) return alert("Login form element not found!");
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!email || !password) {
+                alert('❌ Please fill out both email and password fields.');
+                return;
+            }
+
+            // 1. ADMIN CHECK
+            const ADMIN_EMAIL = 'admin@gmail.com';
+            const ADMIN_PASSWORD = '12345678910';
+
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                // Store admin session data
+                localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ name: 'Admin', role: 'admin' }));
+                alert('🎉 Admin Login Successful! Redirecting to admin panel...');
+                window.location.href = 'admin.html'; 
+                return;
+            }
+
+            // 2. USER CHECK
+            const users = getRegisteredUsers();
+            
+            // Find a user with matching email AND password
+            const foundUser = users.find(user => 
+                (user.email === email || user.name === email) && user.password === password
+            );
+
+            if (foundUser) {
+                // ✅ This is where the necessary data (name, email, contact) is stored.
+                const sessionUser = {
+                    name: foundUser.name,
+                    email: foundUser.email,
+                    contact: foundUser.contact, 
+                    profileImage: foundUser.profileImage || 'default-profile.png'
+                };
+                localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(sessionUser));
+
+                alert(`👋 Welcome back, ${foundUser.name}! Redirecting to user page...`);
+                // --- REDIRECT TO user.html ---
+                window.location.href = 'user.html'; 
+            } else {
+                alert('❌ Login failed. Invalid credentials or user not registered.');
+            }
+        }
+
+        // ---------------------------------------------
+        // SIGNUP LOGIC
+        // ---------------------------------------------
+        function handleSignup(event) {
+            event.preventDefault(); // Stop page refresh
+
+            if (!signupForm) return alert("Signup form element not found!");
+
+            const email = document.getElementById('signupEmail').value.trim();
+            const name = document.getElementById('signupName').value.trim();
+            const contact = document.getElementById('signupContact').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+
+            if (!email || !name || !contact || !password) {
+                alert('❌ Please fill out all sign up fields.');
+                return;
+            }
+
+            const users = getRegisteredUsers();
+
+            // Check if user already exists (by email)
+            if (users.some(user => user.email === email)) {
+                alert('⚠️ This email is already registered. Please log in.');
+                return;
+            }
+
+            // Create new user object
+            const newUser = {
+                email: email,
+                name: name,
+                contact: contact,
+                password: password, // WARNING: Plaintext storage is insecure!
+                profileImage: 'default-profile.png'
+            };
+
+            // Add new user to the array and save it
+            users.push(newUser);
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(users));
+
+            alert(`✅ Success! Account created for ${name}.\nYou can now log in.`);
+            
+            // Switch to the login form after successful sign up
+            toggleForm('login');
+            signupForm.reset();
+            
+            // Pre-fill the login email for convenience
+            document.getElementById('loginEmail').value = email;
+        }
+
+        // ---------------------------------------------
+        // INITIALIZATION
+        // ---------------------------------------------
+        // Attach event listeners to the forms AFTER the DOM content is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Your HTML already uses inline onsubmit="handleLogin(event)" and onclick="toggleForm('...')"
+            // However, keeping the DOMContentLoaded block for robustness and future changes:
+            // Ensure no duplicate listeners are created if already using inline handlers.
+            
+            // If you remove the inline handlers (recommended best practice), uncomment these lines:
+            // if (loginForm) { loginForm.addEventListener('submit', handleLogin); }
+            // if (signupForm) { signupForm.addEventListener('submit', handleSignup); }
+        });
+    </script>
+
+</body>
+</html>

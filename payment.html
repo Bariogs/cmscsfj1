@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Payment</title>
+    <style>
+        /* ADDED: Style for the back button */
+        /* --- 1. Global Variables & Reset (Refined) --- */
+:root {
+    /* Color Palette */
+    --primary-blue: #007bff; /* Brighter, professional blue */
+    --primary-hover: #0056b3;
+    --secondary-green: #10b981; /* For Success/Receipt Header */
+    --neutral-grey: #495057; /* Darker, sophisticated grey for text */
+    --light-bg: #f5f7fa; /* Cleaner background */
+    --card-bg: #ffffff;
+    --border-subtle: #e0e7ff; /* Light blue border for selected/focus */
+    --radius-default: 10px;
+    --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0; /* Remove body padding, container handles spacing */
+    background-color: var(--light-bg);
+    color: var(--neutral-grey);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* --- 2. Back Button (Enhanced) --- */
+.back-button {
+    position: absolute;
+    top: 30px; /* More space from the top */
+    left: 30px; /* More space from the side */
+    /* Changed style to a more subtle, secondary ghost button */
+    padding: 12px 20px;
+    background-color: transparent;
+    color: var(--neutral-grey);
+    border: 2px solid #ced4da; /* Light border */
+    border-radius: 50px; /* Pill shape */
+    font-size: 1em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+.back-button:hover {
+    background-color: #e9ecef;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    transform: translateY(-1px); /* Subtle lift */
+}
+
+/* --- 3. Main Container (Enhanced) --- */
+.container {
+    width: 100%;
+    max-width: 500px; /* Slightly narrower to focus attention */
+    background-color: var(--card-bg);
+    padding: 40px; /* Increased padding */
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-deep);
+    margin-top: 80px; /* Push down to clear the absolute back button */
+    margin-bottom: 40px; 
+}
+h2 {
+    color: var(--primary-blue);
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 800; /* Extra bold for impact */
+    font-size: 2em;
+}
+
+/* --- 4. Form Elements (Enhanced) --- */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700; /* Bolder label */
+    color: var(--neutral-grey);
+}
+select {
+    width: 100%;
+    padding: 14px; /* Taller select field */
+    margin-bottom: 30px; /* More space after element */
+    border: 1px solid #d1d5db;
+    border-radius: var(--radius-default);
+    box-sizing: border-box;
+    font-size: 1em;
+    appearance: none; /* Remove default arrow */
+    background: white url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4L146.2%20207.9%205.4%2069.4c-1.8-2.5-1.5-5.9.8-8.1s5.9-1.5%208.1.8L146.2%20188.7l131.9-127.6c2.5-1.8%206.1-1.5%208.1.8%202.3%202.2%202.5%205.7.8%208.2z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+select:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+/* --- 5. Payment Options Grid (Enhanced) --- */
+.payment-options {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Minimized size for more fit */
+    gap: 20px; /* Increased gap */
+    margin-bottom: 40px;
+}
+.payment-button {
+    padding: 20px 15px; /* Taller padding */
+    border: 2px solid #ced4da; 
+    border-radius: var(--radius-default);
+    transition: all 0.3s ease, transform 0.2s;
+    background-color: var(--card-bg);
+    color: var(--neutral-grey);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* subtle shadow on unselected */
+}
+.payment-button:hover {
+    border-color: var(--primary-blue);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.2);
+    transform: translateY(-2px); /* Subtle lift */
+}
+.selected-method {
+    border-color: var(--primary-blue) !important;
+    background-color: var(--border-subtle); /* Very light blue background */
+    color: var(--text-dark); /* Darker text for selected state */
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3); /* Stronger shadow on selected */
+    transform: translateY(-2px); /* Maintain lift */
+}
+.payment-button img {
+    max-height: 35px; /* Slightly larger logos */
+    margin: 0 auto 10px; /* More space below logo */
+}
+
+/* --- 6. Action Button (Enhanced) --- */
+.action-button {
+    padding: 18px; /* Taller action button */
+    background-color: var(--primary-blue);
+    border-radius: var(--radius-default);
+    font-size: 1.2em; /* Larger, more prominent text */
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.action-button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+}
+
+/* --- 7. Modal (Refined) --- */
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 10% auto;
+    padding: 40px; /* More padding */
+    border-radius: var(--radius-default);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); /* Deeper modal shadow */
+}
+.receipt-header {
+    color: var(--secondary-green);
+    font-size: 1.5em;
+}
+.receipt-total {
+    border-top: 2px solid var(--neutral-grey); /* Solid line for total */
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: var(--text-dark);
+}
+        
+    </style>
+</head>
+<body>
+    
+    <a href="user.html" class="back-button">
+        &larr; Back to Shopping
+    </a>
+
+    <div class="container">
+        <h2>Complete Your Payment</h2>
+
+        <div id="checkout-form">
+            <label>Choose Payment Method:</label>
+            <div class="payment-options">
+                <div class="payment-button" data-method="gcash" onclick="selectMethod('gcash')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/8/87/GCash_logo.png" alt="GCash Logo">
+                    GCash
+                </div>
+                <div class="payment-button" data-method="paymaya" onclick="selectMethod('paymaya')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/PayMaya_Logo.svg" alt="Maya Logo">
+                    Maya (PayMaya)
+                </div>
+                <div class="payment-button" data-method="cash" onclick="selectMethod('cash')">
+                    <span style="display: block; height: 30px; line-height: 30px; font-size: 2em; margin-bottom: 5px;">💰</span>
+                    Cash on Delivery
+                </div>
+            </div>
+
+            <button class="action-button" onclick="initiatePayment()" id="payButton" disabled>
+                Select a Method to Pay
+            </button>
+        </div>
+    </div>
+    
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="receipt-header">
+                <h3>✅ Order Successful!</h3>
+                <small id="paymentMethodDisplay"></small>
+            </div>
+            <div class="receipt-details">
+                <p>Order ID: <span id="receiptOrderId">#000000</span></p>
+                <p>Items Count: <span id="receiptItemCount">0</span></p>
+            </div>
+            <div class="receipt-total">
+                <p>Total Paid: <span id="receiptTotal">₱0.00</span></p>
+            </div>
+            <p style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #6b7280;">
+                Thank you for shopping with us!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const CART_STORAGE_KEY = 'shopping_cart';
+        const TRANSACTION_HISTORY_KEY = 'transaction_history'; 
+        const receiptModal = document.getElementById('receiptModal');
+        let selectedPaymentMethod = null;
+
+        // --- Helper Functions ---
+
+        /**
+         * Calculates the total price from the shopping cart.
+         */
+        function calculateTotal() {
+            const cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+            let totalPrice = 0;
+            let totalItems = 0;
+
+            cart.forEach(item => {
+                const price = parseFloat(item.price);
+                const quantity = item.quantity || 1;
+                totalPrice += price * quantity;
+                totalItems += quantity;
+            });
+            return { total: totalPrice.toFixed(2), count: totalItems };
+        }
+
+        /**
+         * Updates the UI when a payment method is selected.
+         */
+        window.selectMethod = function(method) {
+            selectedPaymentMethod = method;
+            const buttons = document.querySelectorAll('.payment-button');
+            const payButton = document.getElementById('payButton');
+            const { total } = calculateTotal();
+
+            buttons.forEach(btn => btn.classList.remove('selected-method'));
+            document.querySelector(`[data-method="${method}"]`).classList.add('selected-method');
+
+            payButton.disabled = false;
+            payButton.textContent = `Pay ₱${total} via ${method.toUpperCase()}`;
+            
+            if (method === 'cash') {
+                 payButton.textContent = `Confirm Order (Cash on Delivery)`;
+            }
+        };
+
+        /**
+         * Initiates the payment process based on the selected method.
+         */
+        window.initiatePayment = function() {
+            if (!selectedPaymentMethod) {
+                alert("Please select a payment method.");
+                return;
+            }
+            
+            const { total, count } = calculateTotal();
+
+            if (selectedPaymentMethod === 'cash') {
+                completeOrder(selectedPaymentMethod, total, count);
+                return;
+            }
+
+            // SIMULATION for GCash and PayMaya Redirection
+            alert(`Redirecting to ${selectedPaymentMethod.toUpperCase()} for ₱${total}... 
+(This is a simulation. A real gateway page would load here.)`);
+
+            setTimeout(() => {
+                completeOrder(selectedPaymentMethod, total, count);
+            }, 3000);
+        };
+
+        /**
+         * Finalizes the order, saves transaction history, shows the receipt, and clears the cart.
+         */
+        function completeOrder(method, total, count) {
+            // 1. SAVE TRANSACTION HISTORY
+            const cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+            const transactionId = '#' + Date.now().toString().slice(-6);
+            const date = new Date().toLocaleString();
+
+            const newTransaction = {
+                id: transactionId,
+                date: date,
+                method: method.toUpperCase(),
+                total: `₱${total}`,
+                itemCount: count,
+                items: cartItems 
+            };
+
+            let history = JSON.parse(localStorage.getItem(TRANSACTION_HISTORY_KEY) || '[]');
+            history.unshift(newTransaction); 
+            localStorage.setItem(TRANSACTION_HISTORY_KEY, JSON.stringify(history));
+
+            // 2. Show Receipt 
+            document.getElementById('receiptOrderId').textContent = transactionId;
+            document.getElementById('receiptItemCount').textContent = count;
+            document.getElementById('receiptTotal').textContent = `₱${total}`;
+            document.getElementById('paymentMethodDisplay').textContent = `Payment Method: ${method.toUpperCase()}`;
+            
+            receiptModal.style.display = 'block';
+
+            // 3. Clear Cart 
+            localStorage.removeItem(CART_STORAGE_KEY);
+            
+            // 4. Disable pay button after successful purchase
+            document.getElementById('payButton').disabled = true;
+            document.getElementById('payButton').textContent = 'Order Placed!';
+        }
+        
+        // Close modal function
+        window.closeModal = function() {
+            receiptModal.style.display = 'none';
+        }
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            if (event.target == receiptModal) {
+                closeModal();
+            }
+        }
+
+        // Initial check to update pay button text based on cart total
+        document.addEventListener('DOMContentLoaded', () => {
+            const { total } = calculateTotal();
+            if (total === '0.00') {
+                 document.getElementById('payButton').textContent = 'Cart is Empty';
+                 document.getElementById('payButton').disabled = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
